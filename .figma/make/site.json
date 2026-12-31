@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Test your video game knowledge by predicting which game scored higher on Metacritic, building streaks with genre filters, difficulty settings, and helpful hints.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
