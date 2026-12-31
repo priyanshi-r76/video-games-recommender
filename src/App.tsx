@@ -216,20 +216,20 @@ export default function App() {
 
   return <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
     <header className="border-b border-[#eae2da] bg-[#fffdfa] pt-[env(safe-area-inset-top)] max-[500px]:pt-[max(56px,env(safe-area-inset-top))]">
-      <div className={`${shell} flex min-h-[70px] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5`}>
+      <div className={`${shell} flex min-h-[70px] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 max-[500px]:flex-col max-[500px]:items-stretch max-[500px]:gap-y-1 max-[500px]:py-1.5`}>
         <a href="#discover" onClick={event => { event.preventDefault(); go('discover') }} className="inline-flex min-h-11 items-center gap-2.5 rounded-xl text-base leading-tight font-extrabold tracking-[-.025em] sm:text-xl">
-          <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-violet text-white shadow-[0_3px_0_#40238b]"><Icon name="gamepad" className="size-[23px]"/></span><span>What Should I Play?</span>
+          <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-violet text-white shadow-[0_3px_0_#40238b] max-[500px]:size-8 max-[500px]:rounded-[10px]"><Icon name="gamepad" className="size-[23px] max-[500px]:size-5"/></span><span>What Should I Play?</span>
         </a>
-        <nav aria-label="Main navigation" className="flex items-center gap-1">
-          <button aria-current={discover ? 'page' : undefined} onClick={() => go('discover')} className={`${button} ${discover ? 'bg-[#eee8ff] text-[#502eaa]' : 'text-muted hover:bg-[#f6f0ff]'} px-3`}><Icon name="compass" className="size-4"/>Discover</button>
-          <button aria-current={!discover ? 'page' : undefined} onClick={() => go('later')} className={`${button} ${!discover ? 'bg-[#eee8ff] text-[#502eaa]' : 'text-muted hover:bg-[#f6f0ff]'} px-3`}><Icon name="bookmark" className="size-4"/>Play later <span className="rounded-full bg-[#e9dffc] px-1.5 text-xs leading-5 text-[#53319c] tabular-nums">{saved.length}</span></button>
+        <nav aria-label="Main navigation" className="flex items-center gap-1 max-[500px]:grid max-[500px]:grid-cols-2 max-[500px]:gap-2">
+          <button aria-current={discover ? 'page' : undefined} onClick={() => go('discover')} className={`${button} ${discover ? 'bg-[#eee8ff] text-[#502eaa]' : 'text-muted hover:bg-[#f6f0ff] max-[500px]:bg-[#f6f1ec]'} px-3 max-[500px]:px-1.5`}><Icon name="compass" className="size-4"/>Discover</button>
+          <button aria-current={!discover ? 'page' : undefined} onClick={() => go('later')} className={`${button} ${!discover ? 'bg-[#eee8ff] text-[#502eaa]' : 'text-muted hover:bg-[#f6f0ff] max-[500px]:bg-[#f6f1ec]'} px-3 max-[500px]:px-1.5`}><Icon name="bookmark" className="size-4"/>Play later <span className="rounded-full bg-[#e9dffc] px-1.5 text-xs leading-5 text-[#53319c] tabular-nums">{saved.length}</span></button>
         </nav>
       </div>
     </header>
 
-    <main id="discover" className={`${shell} flex-1 pt-5 pb-12 sm:pt-7`}>
+    <main id="discover" className={`${shell} flex-1 pt-5 pb-12 max-[500px]:pt-3 sm:pt-7`}>
       {discover ? <>
-        <section aria-labelledby="title" className="relative isolate grid items-center overflow-hidden rounded-[28px] border border-[#f4c7aa] bg-[linear-gradient(110deg,#fff1df_0%,#ffe4cb_63%,#ffd3b0_100%)] sm:grid-cols-[1.18fr_1fr] sm:rounded-[32px]">
+        <section aria-labelledby="title" className="relative isolate grid items-center overflow-hidden rounded-[28px] border border-[#f4c7aa] bg-[linear-gradient(110deg,#fff1df_0%,#ffe4cb_63%,#ffd3b0_100%)] max-[500px]:hidden sm:grid-cols-[1.18fr_1fr] sm:rounded-[32px]">
           <div className="relative z-10 px-5 pt-6 pb-3 sm:p-8 lg:py-9 lg:pl-10">
             <p className="inline-flex items-center gap-1.5 rounded-full border border-[#f1c6a9] bg-[#fff7ec] px-2.5 py-1.5 text-xs font-extrabold tracking-[.12em] text-[#873c24] uppercase"><Icon name="spark" className="size-3.5"/> Your next game awaits</p>
             <h1 id="title" className="mt-3 text-[clamp(2.5rem,6.25vw,5.25rem)] leading-[.98] font-black tracking-[-.066em]">What should <br className="hidden sm:block"/><span className="text-violet">I play?</span></h1>
@@ -238,16 +238,19 @@ export default function App() {
           <div className="flex max-h-[150px] items-center justify-center overflow-hidden sm:max-h-none sm:pr-4"><div className="flex w-[245px] justify-center sm:w-full"><HeroIcon/></div></div>
         </section>
 
-        <section aria-labelledby="preferences" className={`${panel} mt-5 p-4 sm:mt-6 sm:p-6`}>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-0">
-            <div><h2 id="preferences" className="text-[23px] leading-tight font-extrabold tracking-tight">Find your next game</h2><p className="mt-1 text-sm text-muted">Answer three quick questions or leave any of them open.</p></div>
-            {filterCount > 0 && <button onClick={() => setFilters(initial)} className={`${button} px-2 text-violet hover:bg-[#f3edff]`}>Reset filters</button>}
+        <section aria-labelledby="preferences" className={`${panel} mt-5 p-4 max-[500px]:mt-0 sm:mt-6 sm:p-6`}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-0 max-[500px]:mb-3">
+            <div><div id="preferences" className="text-[23px] leading-tight font-extrabold tracking-tight"><h1 className="min-[500px]:hidden">Find your next game</h1><h2 className="max-[500px]:hidden">Find your next game</h2></div><p className="mt-1 text-sm text-muted max-[500px]:hidden">Answer three quick questions or leave any of them open.</p></div>
+            {filterCount > 0 && <button onClick={() => setFilters(initial)} className={`${button} px-2 text-violet hover:bg-[#f3edff] max-[500px]:hidden`}>Reset filters</button>}
           </div>
           <div className="grid items-end gap-3 min-[550px]:grid-cols-3 lg:grid-cols-[1fr_1fr_1.13fr_auto]">
             <Picker number={1} label="What genre?" value={filters.genre} onChange={value => update('genre', value)} options={[['', 'Any genre'], ...genreOptions.map(value => [value, value])]} icon="genre" color={colors[0].light}/>
             <Picker number={2} label="Which platform?" value={filters.platform} onChange={value => update('platform', value)} options={[['', 'Any platform'], ...platformOptions.map(value => [value, value])]} icon="screen" color={colors[1].light}/>
             <Picker number={3} label="Short or long?" value={filters.length} onChange={value => update('length', value)} options={lengths} icon="clock" color={colors[2].light}/>
-            <button onClick={showMatches} className={`${solid} whitespace-nowrap min-[550px]:col-span-3 lg:col-span-1`}>See my matches <Icon name="arrow" className="size-4"/></button>
+            <div className="contents max-[500px]:flex max-[500px]:flex-wrap max-[500px]:items-center max-[500px]:justify-between max-[500px]:gap-x-2">
+              <button onClick={showMatches} className={`${solid} whitespace-nowrap max-[500px]:grow min-[550px]:col-span-3 lg:col-span-1`}>See my matches <Icon name="arrow" className="size-4"/></button>
+              {filterCount > 0 && <button onClick={() => setFilters(initial)} className={`${button} ml-auto px-2 text-violet hover:bg-[#f3edff] min-[500px]:hidden`}>Reset filters</button>}
+            </div>
           </div>
         </section>
       </> : <section className="rounded-[28px] border border-[#dfd4fa] bg-[#eee5ff] p-6 sm:p-9">

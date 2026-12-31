@@ -22,6 +22,12 @@
 
   body { color: var(--color-ink); background: #fbf8f3; }
 
+  @media (width < 500px) {
+    html { overflow-x: clip; }
+    * { scrollbar-width: none; }
+    ::-webkit-scrollbar { display: none; }
+  }
+
   button:not(:disabled), select { cursor: pointer; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
