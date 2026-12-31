@@ -4,8 +4,8 @@
 @theme {
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #201743;
-  --color-muted: #574f72;
+  --color-ink: #281941;
+  --color-muted: #62536d;
   --color-violet: #5c36cf;
   --animate-arrive: arrive 300ms ease-out both;
   @keyframes arrive {
@@ -20,7 +20,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body { color: var(--color-ink); background: #f3efff; }
+  body { color: var(--color-ink); background: #fbf8f3; }
 
   button:not(:disabled), select { cursor: pointer; }
 
