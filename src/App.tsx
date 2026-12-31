@@ -214,8 +214,8 @@ export default function App() {
     heading.current?.focus()
   }
 
-  return <div className="flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
-    <header className="border-b border-[#eae2da] bg-[#fffdfa]">
+  return <div className="flex min-h-dvh flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+    <header className="border-b border-[#eae2da] bg-[#fffdfa] pt-[env(safe-area-inset-top)] max-[500px]:pt-[max(56px,env(safe-area-inset-top))]">
       <div className={`${shell} flex min-h-[70px] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5`}>
         <a href="#discover" onClick={event => { event.preventDefault(); go('discover') }} className="inline-flex min-h-11 items-center gap-2.5 rounded-xl text-base leading-tight font-extrabold tracking-[-.025em] sm:text-xl">
           <span className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-violet text-white shadow-[0_3px_0_#40238b]"><Icon name="gamepad" className="size-[23px]"/></span><span>What Should I Play?</span>
@@ -291,6 +291,6 @@ export default function App() {
         </div>}
       </section>
     </main>
-    <footer className="border-t border-[#eae2da] bg-[#fffdfa]"><div className={`${shell} flex flex-wrap justify-between gap-x-4 gap-y-1 py-5 text-sm font-medium text-muted`}><span>Data: RAWG via Hugging Face</span><span>Playtime is as reported in the dataset.</span></div></footer>
+    <footer className="border-t border-[#eae2da] bg-[#fffdfa] pb-[env(safe-area-inset-bottom)]"><div className={`${shell} flex flex-wrap justify-between gap-x-4 gap-y-1 py-5 text-sm font-medium text-muted`}><span>Data: RAWG via Hugging Face</span><span>Playtime is as reported in the dataset.</span></div></footer>
   </div>
 }
